@@ -6,12 +6,13 @@ import json
 import os
 import platform
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Dict, List, Mapping, Optional, Union
+from urllib.parse import urlsplit
 
 import httpx
 
-from ._errors import MISSING_KEY_STEP, AuthenticationError, error_from_response
+from ._errors import MISSING_KEY_STEP, AuthenticationError, WebciteError, error_from_response
 from ._requests import RequestSpec
 from ._version import __version__
 
@@ -28,10 +29,24 @@ TimeoutArg = Union[float, httpx.Timeout, None]
 
 @dataclass(frozen=True)
 class Config:
-    api_key: str
+    # Kept out of repr so logs, debuggers and error trackers never print the key.
+    api_key: str = field(repr=False)
     base_url: str
     timeout: httpx.Timeout
     max_retries: int
+
+
+LOOPBACK_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
+
+
+def _secure_base_url(url: str) -> str:
+    """The API key goes with every request: HTTPS only, or plain HTTP to this machine."""
+    parts = urlsplit(url)
+    if parts.scheme == "https" or (parts.scheme == "http" and parts.hostname in LOOPBACK_HOSTS):
+        return url
+    raise WebciteError(
+        f"base_url must use https:// (plain http:// is allowed only for localhost); got {parts.scheme}://{parts.hostname}"
+    )
 
 
 def resolve_config(
@@ -45,7 +60,8 @@ def resolve_config(
             doc_url="https://webcite.co/api-docs/authentication",
             next_step=MISSING_KEY_STEP,
         )
-    url = (base_url or os.environ.get("WEBCITE_API_URL") or DEFAULT_BASE_URL).rstrip("/")
+    url = base_url or os.environ.get("WEBCITE_API_URL") or DEFAULT_BASE_URL
+    url = _secure_base_url(url).rstrip("/")
     resolved_timeout = (
         timeout
         if isinstance(timeout, httpx.Timeout)

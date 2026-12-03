@@ -142,7 +142,7 @@ Set `WEBCITE_API_URL` or pass `base_url`:
 client = Webcite(base_url="https://webcite.internal.example.com")
 ```
 
-The default is `https://api.webcite.co`. A key works only against the environment that issued it.
+The default is `https://api.webcite.co`. A key works only against the environment that issued it. The base URL must use `https://`; plain `http://` is accepted only for localhost.
 
 ## Errors
 
