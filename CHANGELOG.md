@@ -3,7 +3,15 @@
 All notable changes to this package are recorded here. The project follows
 [semantic versioning](https://semver.org/).
 
-## 0.1.0 (unreleased)
+## 0.1.1
+
+Security fixes from the 2026-12-03 audit.
+
+- `Config` no longer shows the API key in its `repr`, so debuggers and error trackers do not print it.
+- `base_url` and `WEBCITE_API_URL` must use `https://`; plain `http://` is accepted only for
+  localhost, 127.0.0.1 and ::1.
+
+## 0.1.0
 
 First version.
 
