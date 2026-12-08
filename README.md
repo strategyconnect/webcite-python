@@ -40,7 +40,7 @@ Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and We
 
 ## Check one page and link to the passage
 
-To check one page and link to the passage: call verify with `source_urls: [url]`, read the citation whose `url` matches and its `stance`, then pass its `passage.text` (or `snippet`) and `url` to `source_preview`. Print `deep_link` when `binding.method` is `exact` or `normalized`; otherwise print the page URL and `binding.matched_text`.
+To check one page and link to the passage: call verify with `source_urls: [url]`, read the citation whose `url` matches and its `stance`, and read `deep_link` on the citation when present. That is one call: `passage.text` is the passage and `deep_link` opens the page at it. The API returns `deep_link` only when it bound the passage to the page it read, so a citation can lack it. Otherwise pass the citation's `passage.text` (or `snippet`) and `url` to `source_preview`, and print its `deep_link` when `binding.method` is `exact` or `normalized`; failing that, print the page URL and `binding.matched_text`.
 
 ```python
 from webcite import Webcite
@@ -55,8 +55,11 @@ for group in result["claim_groups"]:
     for citation in group["citations"]:
         if citation["url"] != url:
             continue
-        print(citation["stance"])
         quote = (citation.get("passage") or {}).get("text") or citation["snippet"]
+        print(citation["stance"], quote)
+        if citation.get("deep_link"):
+            print(citation["deep_link"])
+            continue
         preview = client.source_preview(url=url, quote=quote)
         found = preview["binding"]["method"] in ("exact", "normalized")
         print(preview["deep_link"] if found else url)

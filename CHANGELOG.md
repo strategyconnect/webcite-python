@@ -3,6 +3,15 @@
 All notable changes to this package are recorded here. The project follows
 [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+- The `Citation` type declares the optional `passage` (`text`, `sha256`) and `deep_link`
+  fields of a verify citation, so type checkers accept `citation["passage"]["text"]` and
+  `citation["deep_link"]`. The API returns `deep_link` when it could bind the passage to the
+  page it read. Types only; a response without the fields is unchanged.
+- The README recipe for checking one page and linking to the passage reads `deep_link` from
+  the verify citation first, and calls `source_preview` only when the citation has none.
+
 ## 0.1.2
 
 Package listing and README only. No change to the client.
