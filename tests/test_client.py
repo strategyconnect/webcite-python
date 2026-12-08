@@ -7,6 +7,7 @@ import pytest
 
 import webcite
 from tests.conftest import Recorder, load
+from webcite import types
 
 
 def test_verify_sends_documented_request_and_returns_saved_response(
@@ -28,6 +29,25 @@ def test_verify_sends_documented_request_and_returns_saved_response(
     assert group["verdict"]["result"] == "contradicted"
     assert group["citations"][0]["url"] == "https://www.nasa.gov/image-article/great-wall/"
     assert result["usage"]["credits"] == 4
+
+
+def test_citation_exposes_passage_and_link_when_the_response_carries_them(
+    client: webcite.Webcite, recorder: Recorder
+) -> None:
+    recorder.queue(httpx.Response(201, json=load("claim-passage-link.json")))
+    recorder.queue(httpx.Response(201, json=load("claim-great-wall.json")))
+    linked = client.verify("x", source_urls=["https://pages.example.org/apollo"])
+    citation = linked["claim_groups"][0]["citations"][0]
+    link: str = citation["deep_link"]
+    text: str = citation["passage"]["text"]
+    assert link.startswith(citation["url"] + "#:~:text=After%20a%20three-day%20transit")
+    assert text.startswith("After a three-day transit, Armstrong and Aldrin")
+    older = client.verify("y")["claim_groups"][0]["citations"][0]
+    assert "deep_link" not in older
+    assert older.get("deep_link", older["url"]) == "https://www.nasa.gov/image-article/great-wall/"
+    hints = types.Citation.__annotations__
+    assert {"passage", "deep_link"} <= set(hints)
+    assert set(types.Passage.__annotations__) == {"text", "sha256"}
 
 
 def test_verify_passes_options_without_inventing_defaults(

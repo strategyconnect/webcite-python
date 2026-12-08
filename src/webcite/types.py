@@ -51,11 +51,19 @@ class Verdict(TypedDict, total=False):
     confidence_meaning: str
 
 
+class Passage(TypedDict, total=False):
+    text: str
+    sha256: str
+
+
 class Citation(TypedDict, total=False):
     id: str
     title: str
     url: str
     snippet: str
+    passage: Passage
+    # Opens the page at the passage. Present only when the API could bind the passage to the page.
+    deep_link: str
     status: str
     source_type: str
     stance: str
