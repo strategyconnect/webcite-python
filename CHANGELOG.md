@@ -3,7 +3,7 @@
 All notable changes to this package are recorded here. The project follows
 [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.1.3 (2026-12-08)
 
 - The `Citation` type declares the optional `passage` (`text`, `sha256`) and `deep_link`
   fields of a verify citation, so type checkers accept `citation["passage"]["text"]` and
