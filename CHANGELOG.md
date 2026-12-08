@@ -13,6 +13,10 @@ Package listing and README only. No change to the client.
 - The README opens with what Webcite is, the install line, a first call, current plan prices
   and who makes Webcite. The ParseBench 2 sentence matches the site.
 - `llms.txt` carries the same description and maker paragraph.
+- README fixes from the 8 December 2026 agent docs tests: the first paragraph says Webcite is
+  not the WebCite archive and names `WEBCITE_API_KEY`; a recipe checks one page and links to
+  the passage, with a note on the verdict when `source_urls` is set; the parse example prints
+  each unit's page and text; the local MCP server command is named.
 
 ## 0.1.1
 

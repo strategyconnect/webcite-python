@@ -1,6 +1,6 @@
 # Webcite Python SDK
 
-Webcite ([webcite.co](https://webcite.co)) reads documents, checks every claim against sources, and cites the exact evidence. It turns PDFs, scans, spreadsheets and office files into Markdown with page and cell positions, binds each citation to the quoted passage, and checks figures and numbers. This package is the official Python client for the [Webcite API](https://webcite.co/api-docs).
+Webcite ([webcite.co](https://webcite.co)) reads documents, checks every claim against sources, and cites the exact evidence. It turns PDFs, scans, spreadsheets and office files into Markdown with page and cell positions, binds each citation to the quoted passage, and checks figures and numbers. This package is the official Python client for the [Webcite API](https://webcite.co/api-docs). Webcite (webcite.co) is an API and MCP server, not the WebCite archive at webcitation.org. The API key is read from the `WEBCITE_API_KEY` environment variable.
 
 ```bash
 pip install webcite
@@ -36,7 +36,33 @@ In its own full run, Webcite scored 91.74 overall on [ParseBench 2](https://webc
 
 ## Who makes Webcite
 
-Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and Webcite are both products of StrategyConnect. [Marvin](https://consultmarvin.com) is the team's strategy agent harness. Webcite is the evidence layer. Webcite (webcite.co) is not affiliated with WebCite, the web archiving service at webcitation.org.
+Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and Webcite are both products of StrategyConnect. [Marvin](https://consultmarvin.com) is the team's strategy agent harness. Webcite is the evidence layer.
+
+## Check one page and link to the passage
+
+To check one page and link to the passage: call verify with `source_urls: [url]`, read the citation whose `url` matches and its `stance`, then pass its `passage.text` (or `snippet`) and `url` to `source_preview`. Print `deep_link` when `binding.method` is `exact` or `normalized`; otherwise print the page URL and `binding.matched_text`.
+
+```python
+from webcite import Webcite
+
+client = Webcite()  # reads WEBCITE_API_KEY
+url = "https://en.wikipedia.org/wiki/Apollo_11"
+result = client.verify(
+    "Armstrong and Aldrin landed in the Sea of Tranquility on July 20 at 20:17 UTC.",
+    source_urls=[url],
+)
+for group in result["claim_groups"]:
+    for citation in group["citations"]:
+        if citation["url"] != url:
+            continue
+        print(citation["stance"])
+        quote = (citation.get("passage") or {}).get("text") or citation["snippet"]
+        preview = client.source_preview(url=url, quote=quote)
+        found = preview["binding"]["method"] in ("exact", "normalized")
+        print(preview["deep_link"] if found else url)
+```
+
+When you pass `source_urls`, `verdict.result` still measures independent corroboration, so one supporting page can return `partially_supported`. To answer whether that page supports the claim, read the citation's `stance`.
 
 ## Parse a document
 
@@ -62,6 +88,15 @@ Uploading is free. Extraction is charged per page at cost. Check `state` before 
 `markdown`: `complete: false` and `lost` name parts that were not recovered. The request stays
 open until every page is read; there is no job to poll. `extract_pages()` returns anchored
 chunks for indexing and `extract_figures()` returns every recognised number with its source.
+
+To print each unit's page and text:
+
+```python
+for unit in doc["units"]:
+    print(unit["provenance"].get("page"), unit["text"])
+```
+
+Local MCP server for files on disk: `npx -y webcite-mcp-server` (reads `WEBCITE_API_KEY`).
 
 ## Check quotes against sources
 
