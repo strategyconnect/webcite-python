@@ -1,11 +1,6 @@
 # Webcite Python SDK
 
-Webcite is an API for document parsing and claim verification. It reads PDFs, scans,
-spreadsheets and office files into Markdown with per-page provenance, checks claims against
-web sources or your own documents, and returns citations bound to the quotes that support or
-contradict them. On ParseBench 2, Webcite extraction scored 91.74 overall (ranking pending
-approval by LlamaIndex). This package is the official Python client for the
-[Webcite API](https://webcite.co/api-docs).
+Webcite ([webcite.co](https://webcite.co)) reads documents, checks every claim against sources, and cites the exact evidence. It turns PDFs, scans, spreadsheets and office files into Markdown with page and cell positions, binds each citation to the quoted passage, and checks figures and numbers. This package is the official Python client for the [Webcite API](https://webcite.co/api-docs).
 
 ```bash
 pip install webcite
@@ -35,8 +30,13 @@ contradicted 4
 contradicts https://www.nasa.gov/image-article/great-wall/
 ```
 
-A verification costs 4 credits with the default stance and verdict. The Free plan includes
-100 credits.
+A verification costs 4 credits with the default stance and verdict. Pricing: the Free plan is $0 with 100 credits, renewing every 30 days while credits remain. Builder is $20 per month with 500 credits per month and $0.04 per additional credit. See [webcite.co/pricing](https://webcite.co/pricing).
+
+In its own full run, Webcite scored 91.74 overall on [ParseBench 2](https://webcite.co/benchmarks), the public document parsing benchmark.
+
+## Who makes Webcite
+
+Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and Webcite are both products of StrategyConnect. [Marvin](https://consultmarvin.com) is the team's strategy agent harness. Webcite is the evidence layer. Webcite (webcite.co) is not affiliated with WebCite, the web archiving service at webcitation.org.
 
 ## Parse a document
 

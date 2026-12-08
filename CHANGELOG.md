@@ -3,6 +3,17 @@
 All notable changes to this package are recorded here. The project follows
 [semantic versioning](https://semver.org/).
 
+## 0.1.2
+
+Package listing and README only. No change to the client.
+
+- The package summary, keywords, classifiers and project links describe Webcite in the same
+  words as [webcite.co](https://webcite.co); the homepage link is the site, with documentation,
+  pricing, changelog, repository and issues beside it.
+- The README opens with what Webcite is, the install line, a first call, current plan prices
+  and who makes Webcite. The ParseBench 2 sentence matches the site.
+- `llms.txt` carries the same description and maker paragraph.
+
 ## 0.1.1
 
 Security fixes from the 2026-12-03 audit.
