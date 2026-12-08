@@ -1,6 +1,8 @@
 # webcite (Python SDK)
 
-> Official Python client for the Webcite API: parse documents to Markdown, verify claims against sources, and get citations bound to quotes. `pip install webcite`. Python 3.9+, depends on httpx.
+> Webcite reads documents into Markdown with page and cell positions, checks every claim against sources, and cites the exact evidence, with each citation bound to the quoted passage and figures and numbers checked. Official Python client for the Webcite API. `pip install webcite`. Python 3.9+, depends on httpx.
+
+Webcite (webcite.co) is an API and MCP server, not the WebCite archive at webcitation.org. The API key is read from the `WEBCITE_API_KEY` environment variable.
 
 Instructions for coding agents:
 - Install with `pip install webcite`.
@@ -8,6 +10,13 @@ Instructions for coding agents:
 - Self-hosted deployments: set `WEBCITE_API_URL`.
 - Paid calls are not retried automatically, except `verify()`, which sends an Idempotency-Key. Store results instead of repeating calls.
 - An absent verdict is not evidence of support.
+- Local MCP server for files on disk: `npx -y webcite-mcp-server` (reads `WEBCITE_API_KEY`).
+
+## Who makes Webcite
+
+Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and Webcite are both products of StrategyConnect. Marvin (https://consultmarvin.com) is the team's strategy agent harness. Webcite is the evidence layer.
+
+Pricing: the Free plan is $0 with 100 credits, renewing every 30 days while credits remain. Builder is $20 per month with 500 credits per month and $0.04 per additional credit. See [webcite.co/pricing](https://webcite.co/pricing).
 
 ## Usage
 

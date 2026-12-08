@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "webcite"
-version = "0.1.1"
-description = "Parse documents to Markdown and verify claims against sources, with citations bound to quotes. Python SDK for the Webcite API."
+version = "0.1.2"
+description = "Webcite reads documents into Markdown with page and cell positions, checks every claim against sources, and cites the exact evidence, with each citation bound to the quoted passage and figures and numbers checked. Python SDK."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -15,6 +15,7 @@ keywords = [
   "pdf-to-markdown", "document-parsing", "ocr", "rag", "claim-verification",
   "fact-checking", "citations", "hallucination-detection", "grounding",
   "source-search", "ai-agents", "mcp", "webcite",
+  "source-attribution", "number-checks", "table-extraction", "evidence-layer",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -28,8 +29,10 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Topic :: Text Processing",
+  "Topic :: Text Processing :: Markup :: Markdown",
   "Typing :: Typed",
 ]
 dependencies = ["httpx>=0.25,<1"]
@@ -38,9 +41,11 @@ dependencies = ["httpx>=0.25,<1"]
 dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.5"]
 
 [project.urls]
-Homepage = "https://webcite.co/api-docs"
+Homepage = "https://webcite.co"
 Documentation = "https://webcite.co/api-docs"
+Pricing = "https://webcite.co/pricing"
 Repository = "https://github.com/strategyconnect/webcite-python"
+Issues = "https://github.com/strategyconnect/webcite-python/issues"
 Changelog = "https://github.com/strategyconnect/webcite-python/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.sdist]
