@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "webcite"
-version = "0.1.3"
+version = "0.1.4"
 description = "Webcite reads documents into Markdown with page and cell positions, checks every claim against sources, and cites the exact evidence, with each citation bound to the quoted passage and figures and numbers checked. Python SDK."
 readme = "README.md"
 license = "MIT"
