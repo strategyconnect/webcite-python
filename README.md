@@ -32,7 +32,58 @@ contradicts https://www.nasa.gov/image-article/great-wall/
 
 A verification costs 4 credits with the default stance and verdict. Pricing: the Free plan is $0 with 100 credits, renewing every 30 days while credits remain. Builder is $20 per month with 500 credits per month and $0.04 per additional credit. See [webcite.co/pricing](https://webcite.co/pricing).
 
+In the [citation-resolves benchmark](https://webcite.co/benchmarks/citation-resolves), four AI models with web search wrote short reports carrying 1,266 citations on 7 December 2026: 1,004 opened as readable text, 4 were dead links, and 441 opened on a page that stated every fact in the sentence it was cited for.
+
 In its own full run, Webcite scored 91.74 overall on [ParseBench 2](https://webcite.co/benchmarks), the public document parsing benchmark.
+
+## Read a PDF page by page
+
+`upload_url` stores a public PDF for 0 credits and `extract` returns one unit per page, with the page number in `provenance.page` and the page's text as Markdown in `text`.
+
+```python
+from webcite import Webcite
+
+client = Webcite()  # reads WEBCITE_API_KEY
+asset = client.upload_url("https://webcite.co/samples/number-checks/D04.pdf")["data"]
+doc = client.extract(asset["asset_id"], mode="lite")
+print(doc["state"], doc["usage"]["pages"])
+for unit in doc["units"]:
+    print(unit["provenance"]["page"], unit["text"].splitlines()[0][:60])
+```
+
+Output of a run against the API on 9 December 2026: the state and page count, then each page's number and first line.
+
+```text
+complete 3
+1 # Halvering Payroll Systems: board pack summary
+2 ## 5. Revenue by region
+3 The FY2026 budget is revenue of $37.9m and EBITDA of $8.3m,
+```
+
+The first read of this file cost 0.1531 credits in lite mode, and a repeat read within 24 hours is free. The [extraction guide](https://webcite.co/api-docs/extraction) shows the same call with curl and with the Python standard library. Lite, the mode used here, scored 88.75 overall on [ParseBench 2](https://webcite.co/benchmarks) in Webcite's own run.
+
+## Check the numbers in a document
+
+`analyze_document` reads every figure in the file and recomputes column totals, shares and growth rates from the document's own figures. This continues the example above and costs 3 credits.
+
+```python
+report = client.analyze_document(asset["asset_id"])
+print(len(report["figures"]), len(report["checks"]))
+for check in report["checks"]:
+    if check["outcome"] == "mismatch":
+        print(check["kind"], check["subject"])
+        print("printed", check["printed"], "computed", check["computed"])
+```
+
+Output of the same run:
+
+```text
+127 28
+growth_rate Core payroll revenue grew by 18.7% from $7.2m to $7.9m.
+printed 18.7 computed 9.7
+```
+
+The board pack says core payroll revenue grew by 18.7% from $7.2m to $7.9m, and those two figures give 9.7%. On the [number-check benchmark](https://webcite.co/benchmarks/number-checks), a published set of 40 PDFs with 45 planted errors, this endpoint flagged 3 of 45 on 7 December 2026 and 45 of 45 on 8 December, after a fix. Webcite wrote the documents and wrote the checks after seeing them, and the PDFs, answer key and scoring script are public.
 
 ## Who makes Webcite
 
